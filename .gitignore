@@ -1,14 +1,6 @@
-# Build & runtime outputs
+# Build intermediate folders
 bin/
 obj/
-*.exe
-*.pdb
-/*.dll
-/x64/
-/x86/
-*.nlp
-!lib/
-!lib/**
 
 # Logs & runtime data
 *.WebView2/
