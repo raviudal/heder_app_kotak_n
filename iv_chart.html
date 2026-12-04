@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>IV Chart</title>
+    <style>
+        html, body {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #121212;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        #chart-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        #chart-div {
+            width: 100%;
+            height: 100%;
+        }
+
+        .legend {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            z-index: 10;
+            color: #d1d4dc;
+            font-size: 13px;
+            pointer-events: none;
+            background: rgba(18, 18, 18, 0.75);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d2d30;
+        }
+        .legend .title {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+        .legend .values {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            color: #00e676;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+    </style>
+    <script src="lightweight-charts.js"></script>
+</head>
+<body>
+<div id="chart-container">
+    <div class="legend" id="legend">
+        <div class="title" id="legend-title">Implied Volatility (IV) Chart</div>
+        <div class="values" id="legend-values"></div>
+    </div>
+    <div id="chart-div"></div>
+</div>
+
+<script>
+    function logDebug(msg) {
+        try {
+            window.chrome.webview.postMessage({ action: 'log', message: msg });
+        } catch(e) {
+            console.log(msg);
+        }
+    }
+
+    window.onerror = function(message, source, lineno, colno, error) {
+        logDebug("JS ERROR: " + message + " at " + source + ":" + lineno + ":" + colno + (error ? " | " + error.stack : ""));
+        return false;
+    };
+
+    let chart = null;
+    let ceIvSeries = null;
+    let peIvSeries = null;
+    let currentTheme = 'dark';
+
+    function initChart() {
+        if (chart) return;
+        const el = document.getElementById('chart-div');
+        const width = el.clientWidth || window.innerWidth;
+        const height = el.clientHeight || window.innerHeight;
+
+        chart = LightweightCharts.createChart(el, {
+            width: width,
+            height: height,
+            layout: {
+                background: { type: 'solid', color: '#121212' },
+                textColor: '#d1d4dc',
+                fontSize: 11,
+                fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+            },
+            grid: {
+                vertLines: { color: '#1f1f1f', style: 1 },
+                horzLines:  { color: '#1f1f1f', style: 1 },
+            },
+            rightPriceScale: { borderColor: '#2d2d30', textColor: '#8e9297', alignLabels: true },
+            timeScale: {
+                borderColor: '#2d2d30',
+                timeVisible: true,
+                secondsVisible: false,
+                textColor: '#8e9297',
+                rightOffset: 5,
+                barSpacing: 6,
+            },
+            crosshair: {
+                mode: LightweightCharts.CrosshairMode.Normal,
+                vertLine: { color: 'rgba(255,255,255,0.4)', width: 1, style: 3, labelBackgroundColor: '#2d2d30' },
+                horzLine: { color: 'rgba(255,255,255,0.4)', width: 1, style: 3, labelBackgroundColor: '#2d2d30' },
+            },
+            localization: {
+                timeFormatter: function(ts) {
+                    const d = new Date(ts * 1000);
+                    return String(d.getUTCDate()).padStart(2,'0') + '-' +
+                           String(d.getUTCMonth()+1).padStart(2,'0') + ' ' +
+                           String(d.getUTCHours()).padStart(2,'0') + ':' +
+                           String(d.getUTCMinutes()).padStart(2,'0');
+                }
+            }
+        });
+
+        ceIvSeries = chart.addSeries(LightweightCharts.LineSeries, {
+            color: '#4caf50',
+            lineWidth: 2,
+            title: 'CE IV',
+            priceLineVisible: false,
+            crosshairMarkerVisible: false,
+        });
+
+        peIvSeries = chart.addSeries(LightweightCharts.LineSeries, {
+            color: '#f44336',
+            lineWidth: 2,
+            title: 'PE IV',
+            priceLineVisible: false,
+            crosshairMarkerVisible: false,
+        });
+
+        // Hover Legend Updates
+        chart.subscribeCrosshairMove((param) => {
+            const legendValues = document.getElementById('legend-values');
+            if (param.time && param.seriesData) {
+                const ceData = param.seriesData.get(ceIvSeries);
+                const peData = param.seriesData.get(peIvSeries);
+                
+                let txt = '';
+                if (ceData && ceData.value !== undefined && ceData.value !== null) {
+                    txt += `CE IV: <span style="color:#4caf50">${ceData.value.toFixed(2)}%</span>`;
+                }
+                if (peData && peData.value !== undefined && peData.value !== null) {
+                    if (txt) txt += ' | ';
+                    txt += `PE IV: <span style="color:#f44336">${peData.value.toFixed(2)}%</span>`;
+                }
+                legendValues.innerHTML = txt;
+            } else {
+                legendValues.innerHTML = '';
+            }
+        });
+    }
+
+    // Main API called from C#
+    function updateIvChart(payload) {
+        if (!chart) initChart();
+
+        const titleText = payload.title || 'Implied Volatility (IV) Chart';
+        document.getElementById('legend-title').textContent = titleText;
+        document.getElementById('legend-values').innerHTML = '';
+
+        const chartChanged = !chart.lastTitle || chart.lastTitle !== titleText;
+        chart.lastTitle = titleText;
+
+        if (payload.points && payload.points.length > 0) {
+            const cePoints = [];
+            const pePoints = [];
+            
+            payload.points.forEach(pt => {
+                if (pt.ceIv !== null && pt.ceIv !== undefined) {
+                    cePoints.push({ time: pt.time, value: pt.ceIv });
+                }
+                if (pt.peIv !== null && pt.peIv !== undefined) {
+                    pePoints.push({ time: pt.time, value: pt.peIv });
+                }
+            });
+
+            ceIvSeries.setData(cePoints);
+            peIvSeries.setData(pePoints);
+        } else {
+            ceIvSeries.setData([]);
+            peIvSeries.setData([]);
+        }
+
+        if (chartChanged) {
+            if (payload.points && payload.points.length > 0) {
+                const totalCount = payload.points.length;
+                const visibleCount = Math.ceil(totalCount * 0.5); // 50% zoomed
+                const fromIndex = Math.max(0, totalCount - visibleCount);
+                const toIndex = totalCount - 1;
+                setTimeout(() => {
+                    try {
+                        chart.timeScale().setVisibleLogicalRange({
+                            from: fromIndex,
+                            to: toIndex
+                        });
+                    } catch (e) {}
+                }, 50);
+            } else {
+                chart.timeScale().fitContent();
+            }
+        }
+    }
+
+    function setIvTheme(themeName) {
+        currentTheme = themeName.toLowerCase();
+        const isDark = currentTheme === 'dark';
+        document.body.style.backgroundColor = isDark ? '#121212' : '#ffffff';
+
+        // Update Legend Styling
+        const legend = document.getElementById('legend');
+        legend.style.backgroundColor = isDark ? 'rgba(18, 18, 18, 0.75)' : 'rgba(255, 255, 255, 0.85)';
+        legend.style.color = isDark ? '#d1d4dc' : '#333333';
+        legend.style.borderColor = isDark ? '#2d2d30' : '#dcdcdc';
+        legend.style.boxShadow = isDark ? '0 2px 8px rgba(0, 0, 0, 0.5)' : '0 2px 8px rgba(0, 0, 0, 0.1)';
+
+        const legendTitle = document.getElementById('legend-title');
+        legendTitle.style.color = isDark ? '#ffffff' : '#111111';
+
+        const themeOpts = {
+            layout: {
+                background: { type: 'solid', color: isDark ? '#121212' : '#ffffff' },
+                textColor: isDark ? '#d1d4dc' : '#333333',
+            },
+            grid: {
+                vertLines: { color: isDark ? '#1f1f1f' : '#e8e8e8' },
+                horzLines: { color: isDark ? '#1f1f1f' : '#e8e8e8' },
+            },
+            rightPriceScale: {
+                borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                textColor: isDark ? '#8e9297' : '#505050',
+            },
+            timeScale: {
+                borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                textColor: isDark ? '#8e9297' : '#505050',
+            },
+            crosshair: {
+                vertLine: {
+                    color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.3)',
+                    labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                },
+                horzLine: {
+                    color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.3)',
+                    labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                }
+            }
+        };
+        if (chart) chart.applyOptions(themeOpts);
+    }
+
+    window.addEventListener('resize', () => {
+        if (chart) {
+            const el = document.getElementById('chart-div');
+            chart.resize(el.clientWidth, el.clientHeight);
+        }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initChart();
+    });
+</script>
+</body>
+</html>

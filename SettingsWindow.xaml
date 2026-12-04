@@ -1,0 +1,212 @@
+<Window x:Class="FyersDesktopApp.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Advanced Dashboard Settings" Height="740" Width="430"
+        Background="{DynamicResource AppBg}"
+        Foreground="{DynamicResource TextFg}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="DASHBOARD CONFIGURATION" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10">
+            <StackPanel Margin="0,0,10,0">
+                <!-- Theme Selection -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="150"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Application Theme:" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <ComboBox x:Name="CbTheme" Grid.Column="1" Height="26" VerticalAlignment="Center">
+                        <ComboBoxItem Content="Dark"/>
+                        <ComboBoxItem Content="Light"/>
+                    </ComboBox>
+                </Grid>
+
+                <!-- Other Options -->
+                <CheckBox x:Name="ChkSettingsVix" Content="Enable India VIX indicator" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkSettingsVwap" Content="Enable Daily VWAP line" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkSettingsAnchored" Content="Enable H/L AVWAP support/resistance" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkSettingsCePe" Content="Enable CE PE option overlays" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkSettingsOi" Content="Enable Open Interest (OI) tracking" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="ChkSettingsStraddleWick" Content="Enable Straddle chart wicks" Margin="0,6" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Default History Depth (Days):" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsDays" Grid.Column="1" Height="24" HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+
+                <!-- Broker Configuration Section -->
+                <TextBlock Text="KOTAK NEO CONFIGURATION" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,15,0,10"/>
+
+                <!-- Kotak Consumer Key -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Consumer Key:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsAppId" Grid.Column="1" Height="24" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+
+                <!-- Kotak Base URL -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Kotak Base URL:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsAppSecret" Grid.Column="1" Height="24" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+
+                <!-- Redirect URI (Legacy/Optional) -->
+                <Grid Margin="0,4" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Redirect URI:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsRedirectUri" Grid.Column="1" Height="24" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+
+                <!-- Auto Downloader Section -->
+                <TextBlock Text="AUTO DOWNLOADER ON MARKET CLOSE" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,15,0,10"/>
+                <CheckBox x:Name="ChkSettingsAutoDownloader" Content="Enable Auto Downloader on Market Close" Margin="0,4" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Market Close Time (HH:mm:ss):" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsMarketCloseTime" Height="24" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+
+                <!-- UI Appearance Section -->
+                <TextBlock Text="UI APPEARANCE" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,15,0,10"/>
+
+                <!-- App Font Size -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="App Font Size:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldFontSize" Grid.Column="1" Minimum="10" Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldFontSize, Path=Value, StringFormat={}{0}px}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- Line Opacities Section -->
+                <TextBlock Text="LINE OPACITIES" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,15,0,10"/>
+
+                <!-- VWAP Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="VWAP Line Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldVwapOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldVwapOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- India VIX Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="India VIX Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldVixOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldVixOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- Underlying Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Underlying Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldUnderlyingOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldUnderlyingOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- CE/PE Option Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="CE/PE Lines Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldCePeOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldCePeOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- OI Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="OI Line Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldOiOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldOiOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- H/L AVWAP Opacity -->
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="H/L AVWAP Opacity:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <Slider x:Name="SldAvwapOpacity" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ElementName=SldAvwapOpacity, Path=Value, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFg}"/>
+                </Grid>
+
+                <!-- Tag Management Section -->
+                <TextBlock Text="TAG MANAGEMENT" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,15,0,10"/>
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Tags (comma separated):" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBox x:Name="TxtSettingsTags" Height="24" VerticalAlignment="Center"
+                             Background="{DynamicResource ControlBg}" Foreground="{DynamicResource ControlFg}" BorderBrush="{DynamicResource Border}"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Save Settings" Background="#007ACC" Width="105" Click="BtnSave_Click" Margin="0,0,10,0" Height="28"/>
+            <Button Content="Cancel" Background="#444447" Width="80" Click="BtnCancel_Click" Height="28"/>
+        </StackPanel>
+    </Grid>
+</Window>

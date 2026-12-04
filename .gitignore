@@ -1,0 +1,33 @@
+# Build & runtime outputs
+bin/
+obj/
+*.exe
+*.pdb
+/*.dll
+/x64/
+/x86/
+*.nlp
+!lib/
+!lib/**
+
+# Logs & runtime data
+*.WebView2/
+run_log.txt
+crash_log.txt
+*.log
+*.db
+*.db-wal
+*.db-shm
+strategy_data/
+fyers_access_token.txt
+fyers_instrument_token_file.csv
+draft_trades.csv
+custom_avwaps.json
+download_progress_today.json
+most_active_underlyings.txt
+*.tmp
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo

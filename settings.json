@@ -1,0 +1,1898 @@
+{
+  "VixEnabled": true,
+  "AvwapEnabled": true,
+  "AvwapMode": "Daily",
+  "AnchoredEnabled": true,
+  "MultiEnabled": false,
+  "UnderlyingEnabled": false,
+  "CePeOverlay": false,
+  "OiEnabled": false,
+  "HistoryDays": 30,
+  "Theme": "Dark",
+  "StraddleWickEnabled": false,
+  "StrategyIndicator": "sma",
+  "StrategyIndicatorPeriod": 31,
+  "StrategyIndicatorSource": "close",
+  "AppFontSize": 14,
+  "VwapOpacity": 0.65,
+  "VixOpacity": 0.65,
+  "UnderlyingOpacity": 0.65,
+  "CePeOpacity": 0.65,
+  "OiOpacity": 0.65,
+  "AvwapOpacity": 0.55,
+  "KotakConsumerKey": "",
+  "KotakBaseUrl": "https://e41.kotaksecurities.com/",
+  "AppId": "",
+  "AppSecret": "",
+  "RedirectUri": "http://127.0.0.1:8060",
+  "AutoDownloaderOnMarketClose": true,
+  "AutoDownloaderMarketCloseTime": "15:30:05",
+  "UnderlyingDownloads": [
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    },
+    {
+      "Name": "NIFTY",
+      "IndexSymbol": "NSE:NIFTY50-INDEX",
+      "Timeframe": "15",
+      "RangeFromAtm": 2000.0,
+      "DownloadIntervalSeconds": 900,
+      "StrikeStepFilter": 500
+    }
+  ],
+  "CustomTags": [
+    "Calander",
+    "Spread",
+    "Straddle",
+    "Iron Condor",
+    "Intraday",
+    "Positional",
+    "Real",
+    "Virtual"
+  ]
+}

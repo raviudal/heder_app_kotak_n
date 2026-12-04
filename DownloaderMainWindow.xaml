@@ -1,0 +1,155 @@
+<Window x:Class="FyersDownloaderApp.DownloaderMainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kotak Neo Options Data Downloader" Height="650" Width="850"
+        Background="#0F1115" Foreground="#FFFFFF"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#3D5AFE" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="15,10" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#536DFE" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#2E343B" />
+                    <Setter Property="Foreground" Value="#6A7682" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header Panel -->
+        <Border Background="#161A1F" BorderBrush="#2E343B" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Orientation="Horizontal">
+                    <Button Name="BtnStart" Content="Start Download" Click="BtnStart_Click" Width="150" Height="40"/>
+                    <Button Name="BtnSelectAll" Content="Select All" Click="BtnSelectAll_Click" Margin="10,0,0,0" Width="110" Height="40" Background="#1F252C" BorderThickness="1" BorderBrush="#2E343B"/>
+                    <Button Name="BtnDeselectAll" Content="Deselect All" Click="BtnDeselectAll_Click" Margin="10,0,0,0" Width="110" Height="40" Background="#1F252C" BorderThickness="1" BorderBrush="#2E343B"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="15,0,0,0">
+                    <TextBlock Name="LblWorkers" Text="Workers: 4" Foreground="#3D5AFE" FontWeight="Bold" FontSize="16"/>
+                </StackPanel>
+                
+                <TextBlock Grid.Column="2" Name="LblStatus" Text="Ready" Foreground="#ADB5BD" 
+                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" TextAlignment="Right"/>
+            </Grid>
+        </Border>
+        
+        <!-- Grid list of stocks -->
+        <Border Grid.Row="1" Background="#161A1F" BorderBrush="#2E343B" BorderThickness="1" CornerRadius="6" Padding="5">
+            <DataGrid Name="GridStocks" AutoGenerateColumns="False" CanUserAddRows="False" 
+                      Background="#161A1F" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#2E343B"
+                      HeadersVisibility="Column" SelectionMode="Single" RowBackground="#161A1F" AlternatingRowBackground="#1F252C"
+                      Foreground="White" FontWeight="SemiBold">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#1F252C"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#2E343B"/>
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="13"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                        <ContentPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <!-- Select Column -->
+                    <DataGridTemplateColumn Width="70" Header="Select">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <!-- Stock Name Column -->
+                    <DataGridTextColumn Header="Stock" Binding="{Binding StockName}" Width="120" IsReadOnly="True"/>
+                    
+                    <!-- Expiry Column -->
+                    <DataGridTextColumn Header="Expiry" Binding="{Binding Expiry}" Width="120" IsReadOnly="True"/>
+                    
+                    <!-- Progress Column -->
+                    <DataGridTemplateColumn Header="Progress" Width="*" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ProgressBar Minimum="0" Maximum="{Binding TotalTokens}" Value="{Binding ProgressValue, Mode=OneWay}" Height="16" Background="#0F1115" BorderThickness="0">
+                                    <ProgressBar.Style>
+                                        <Style TargetType="ProgressBar">
+                                            <Setter Property="Foreground" Value="#00E676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDownloadingSymbol}" Value="True">
+                                                    <Setter Property="Foreground" Value="#3D5AFE"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ProgressBar.Style>
+                                </ProgressBar>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <!-- Status Column -->
+                    <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="200" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+        
+        <!-- Bottom Panel for Active Downloads -->
+        <Border Grid.Row="2" Name="BorderActiveDownloads" Visibility="Collapsed"
+                Background="#161A1F" BorderBrush="#2E343B" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,15,0,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="ONGOING DOWNLOADS" Foreground="#3D5AFE" FontWeight="Bold" FontSize="11" Margin="0,0,0,5"/>
+                <TextBlock Name="TxtActiveDownloads" Text="" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

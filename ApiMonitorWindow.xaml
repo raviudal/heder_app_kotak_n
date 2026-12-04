@@ -1,0 +1,158 @@
+<Window x:Class="FyersDesktopApp.ApiMonitorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kotak Neo API Request &amp; Rate Limit Monitor" Height="640" Width="1050"
+        Background="#121212" TextElement.Foreground="#FFFFFF"
+        WindowStartupLocation="CenterOwner"
+        KeyDown="Window_KeyDown" Closing="Window_Closing">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="140"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="KOTAK NEO API REQUEST &amp; RATE LIMIT MONITOR" FontSize="16" FontWeight="Bold" Foreground="#2196F3"/>
+                <TextBlock Text="Kotak Neo API Limits: ~1 req/sec (Historical)  |  Batch Quotes (40 symbols/req)" FontSize="11" Foreground="#AAAAAA" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Border x:Name="BrLimitStatus" Grid.Column="1" Background="#1B5E20" Padding="12,5" CornerRadius="4" VerticalAlignment="Center">
+                <TextBlock x:Name="TbLimitStatus" Text="UNDER LIMIT" FontWeight="Bold" FontSize="12" Foreground="#FFFFFF"/>
+            </Border>
+        </Grid>
+
+        <!-- Live Rate Metric Cards -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,10">
+            <Border Background="#1E1E1E" BorderBrush="#2B2B2D" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="REQUESTS / SEC (Limit: 5)" FontSize="10" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TbReqPerSec" Text="0 / 5" FontSize="20" FontWeight="Bold" Foreground="#00E676" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="TbPeakPerSec" Text="Peak: 0 / sec" FontSize="10" Foreground="#888888"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#1E1E1E" BorderBrush="#2B2B2D" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="3,0,3,0">
+                <StackPanel>
+                    <TextBlock Text="REQUESTS / MIN (Limit: 200)" FontSize="10" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TbReqPerMin" Text="0 / 200" FontSize="20" FontWeight="Bold" Foreground="#00E676" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="TbPeakPerMin" Text="Peak: 0 / min" FontSize="10" Foreground="#888888"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#1E1E1E" BorderBrush="#2B2B2D" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="3,0,3,0">
+                <StackPanel>
+                    <TextBlock Text="SESSION SENT / RECEIVED" FontSize="10" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TbSentRecv" Text="0 / 0" FontSize="20" FontWeight="Bold" Foreground="#40C4FF" Margin="0,2,0,0"/>
+                    <TextBlock Text="Daily Limit: 5,000" FontSize="10" Foreground="#888888"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#1E1E1E" BorderBrush="#2B2B2D" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="6,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="RATE LIMITS (429) / ERRORS" FontSize="10" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TbRateLimits" Text="0 / 0" FontSize="20" FontWeight="Bold" Foreground="#FFB300" Margin="0,2,0,0"/>
+                    <TextBlock Text="Auto-retried with backoff" FontSize="10" Foreground="#888888"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Filter & Controls Bar -->
+        <Border Grid.Row="2" Background="#1E1E1E" BorderBrush="#2B2B2D" BorderThickness="1" CornerRadius="4" Padding="8,6" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Filter:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,0,6,0"/>
+                <TextBox x:Name="TxtFilter" Grid.Column="1" Height="24" Background="#121212" Foreground="#FFFFFF" BorderBrush="#3C3C3C"
+                         Padding="4,2" VerticalContentAlignment="Center" TextChanged="TxtFilter_TextChanged"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <CheckBox x:Name="ChkRateLimitOnly" Content="Rate Limits Only (429)" Foreground="#FFAB40" VerticalAlignment="Center" Margin="0,0,14,0" Checked="FilterOption_Changed" Unchecked="FilterOption_Changed"/>
+                    <CheckBox x:Name="ChkAutoScroll" Content="Auto-Scroll" Foreground="#CCCCCC" IsChecked="True" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal">
+                    <Button Content="Clear History" Click="BtnClear_Click" Height="24" Padding="10,2" Margin="0,0,8,0" Background="#2B2B2D" Foreground="#FFFFFF" BorderBrush="#3C3C3C" Cursor="Hand"/>
+                    <Button Content="Close" Click="BtnClose_Click" Height="24" Padding="12,2" Background="#007ACC" Foreground="#FFFFFF" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Requests DataGrid -->
+        <DataGrid x:Name="DgRequests" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="#1A1A1C" Foreground="#FFFFFF" RowBackground="#1E1E1E" AlternatingRowBackground="#242426"
+                  BorderBrush="#2B2B2D" BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#2B2B2D"
+                  HeadersVisibility="Column" SelectionChanged="DgRequests_SelectionChanged" FontFamily="Consolas" FontSize="11.5">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#252526"/>
+                    <Setter Property="Foreground" Value="#CCCCCC"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="6,5"/>
+                    <Setter Property="BorderBrush" Value="#2B2B2D"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsRateLimit}" Value="True">
+                            <Setter Property="Background" Value="#4A1818"/>
+                            <Setter Property="Foreground" Value="#FFCDD2"/>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsError}" Value="True"/>
+                                <Condition Binding="{Binding IsRateLimit}" Value="False"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" Value="#3E2723"/>
+                            <Setter Property="Foreground" Value="#FFE0B2"/>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Time" Binding="{Binding TimeText}" Width="95"/>
+                <DataGridTextColumn Header="Method" Binding="{Binding Method}" Width="60"/>
+                <DataGridTextColumn Header="Endpoint" Binding="{Binding Endpoint}" Width="165"/>
+                <DataGridTextColumn Header="Target / Symbol" Binding="{Binding Target}" Width="190"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+                <DataGridTextColumn Header="Latency" Binding="{Binding LatencyMs, StringFormat={}{0} ms}" Width="75"/>
+                <DataGridTextColumn Header="Response Preview" Binding="{Binding ResponseInfo}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Selected Request/Response Detail Pane -->
+        <Grid Grid.Row="4" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top" Text="REQUEST SENT" FontSize="10" FontWeight="Bold" Foreground="#40C4FF" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtReqDetail" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         Background="#1E1E1E" Foreground="#E0E0E0" BorderBrush="#2B2B2D" FontFamily="Consolas" FontSize="11" Padding="6"/>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top" Text="RESPONSE RECEIVED" FontSize="10" FontWeight="Bold" Foreground="#00E676" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtRespDetail" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         Background="#1E1E1E" Foreground="#E0E0E0" BorderBrush="#2B2B2D" FontFamily="Consolas" FontSize="11" Padding="6"/>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

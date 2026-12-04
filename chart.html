@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>TradingView Lightweight Charts Host</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #121212;
+            overflow-x: hidden;
+            overflow-y: auto; /* Native smooth vertical scrolling */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #3e3e42 #1e1e1f;
+        }
+        /* Custom scrollbar styling for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3e3e42;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #505054;
+        }
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            padding-bottom: 20px;
+        }
+        .dashboard-container.side-by-side {
+            flex-direction: row;
+            height: 100vh;
+            overflow: hidden;
+            gap: 10px;
+            padding-bottom: 10px;
+        }
+        .chart-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .dashboard-container.side-by-side .chart-column {
+            flex: 1;
+            height: 100%;
+            min-width: 0;
+        }
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            background-color: #1a1a1c;
+            border: 1px solid #2d2d30;
+            box-sizing: border-box;
+        }
+        #col-straddle .chart-wrapper {
+            height: 480px;
+        }
+        #col-ce .chart-wrapper, #col-pe .chart-wrapper {
+            height: 380px;
+        }
+        .dashboard-container.side-by-side .chart-wrapper {
+            flex: 1;
+            height: auto !important;
+        }
+        .dashboard-container.side-by-side .option-header-strip {
+            padding: 5px 8px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+        .dashboard-container.side-by-side .option-title {
+            margin-right: 5px;
+            font-size: 12px;
+        }
+        .dashboard-container.side-by-side .option-details {
+            margin: 0 5px;
+            font-size: 11px;
+        }
+        .dashboard-container.side-by-side .option-buttons {
+            gap: 5px;
+        }
+        .dashboard-container.side-by-side .option-buttons button {
+            padding: 3px 8px;
+            font-size: 10px;
+        }
+        .chart-div {
+            width: 100%;
+            height: 100%;
+        }
+        .legend {
+            display: none !important; /* Hide visually as requested by user */
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            z-index: 10;
+            color: #d1d4dc;
+            font-size: 13px;
+            pointer-events: none;
+            background: rgba(18, 18, 18, 0.75);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d2d30;
+        }
+        .legend .title {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+        .legend .values {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            color: #00e676;
+            margin-top: 2px;
+        }
+        .option-header-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #1e1e1f;
+            border: 1px solid #2d2d30;
+            border-bottom: none;
+            padding: 8px 15px;
+            box-sizing: border-box;
+            color: #ffffff;
+            font-size: 13px;
+        }
+        .option-title {
+            font-weight: bold;
+            color: #cccccc;
+            margin-right: 15px;
+            white-space: nowrap;
+        }
+        .option-details {
+            font-weight: 600;
+            color: #ffffff;
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+        .option-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .option-buttons button {
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 5px 15px;
+            border-radius: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+        .option-buttons button:hover {
+            opacity: 0.9;
+        }
+        .btn-draft-buy {
+            background-color: #4CAF50;
+        }
+        .btn-draft-sell {
+            background-color: #F44336;
+        }
+        .lot-selector {
+            display: inline-flex;
+            align-items: center;
+            background-color: #252526;
+            border: 1px solid #3f3f46;
+            border-radius: 3px;
+            height: 23px;
+            overflow: hidden;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .lot-btn {
+            background-color: #2f2f30;
+            color: #ffffff;
+            border: none;
+            width: 20px;
+            height: 100%;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            user-select: none;
+            padding: 0;
+        }
+        .lot-btn:hover {
+            background-color: #3f3f46;
+        }
+        .lot-btn:active {
+            background-color: #555557;
+        }
+        .lot-input {
+            width: 32px;
+            height: 100%;
+            background-color: transparent;
+            color: #ffffff;
+            border: none;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            outline: none;
+            -moz-appearance: textfield;
+            padding: 0;
+        }
+        .lot-input::-webkit-outer-spin-button,
+        .lot-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .lot-label {
+            color: #aaaaaa;
+            font-size: 10px;
+            font-weight: bold;
+            padding-right: 6px;
+            user-select: none;
+            pointer-events: none;
+        }
+    </style>
+    <!-- Load local offline TradingView Lightweight Charts script -->
+    <script src="lightweight-charts.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 1. STRADDLE PREMIUM CHART COLUMN -->
+        <div class="chart-column" id="col-straddle">
+            <div class="option-header-strip" id="straddle-header-strip">
+                <div class="option-title" id="straddle-header-title">STRADDLE</div>
+                <div class="option-details" id="straddle-header-details">Loading Straddle Details...</div>
+                <div class="option-buttons">
+                    <div class="lot-selector">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-straddle', -1)">-</button>
+                        <input type="number" class="lot-input" id="multiplier-straddle" value="1" min="1" max="999">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-straddle', 1)">+</button>
+                        <span class="lot-label">Lots</span>
+                    </div>
+                    <button class="btn-draft-buy" onclick="postOptionOrder('STRADDLE', 'BUY')">DRAFT BUY</button>
+                    <button class="btn-draft-sell" onclick="postOptionOrder('STRADDLE', 'SELL')">DRAFT SELL</button>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <div class="legend">
+                    <div class="title" id="legend-title-straddle">Loading Straddle Chart...</div>
+                    <div class="values" id="legend-values-straddle"></div>
+                </div>
+                <div class="chart-div" id="chart-straddle"></div>
+            </div>
+        </div>
+
+        <!-- 2. CALL OPTION CANDLESTICKS CHART COLUMN -->
+        <div class="chart-column" id="col-ce">
+            <div class="option-header-strip">
+                <div class="option-title" id="ce-header-title">CE OPTION</div>
+                <div class="option-details" id="ce-header-details">Loading CE Option Details...</div>
+                <div class="option-buttons">
+                    <div class="lot-selector">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-ce', -1)">-</button>
+                        <input type="number" class="lot-input" id="multiplier-ce" value="1" min="1" max="999">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-ce', 1)">+</button>
+                        <span class="lot-label">Lots</span>
+                    </div>
+                    <button class="btn-draft-buy" onclick="postOptionOrder('CE', 'BUY')">DRAFT BUY</button>
+                    <button class="btn-draft-sell" onclick="postOptionOrder('CE', 'SELL')">DRAFT SELL</button>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <div class="legend">
+                    <div class="title" id="legend-title-ce">Loading CE Option Chart...</div>
+                    <div class="values" id="legend-values-ce"></div>
+                </div>
+                <div class="chart-div" id="chart-ce"></div>
+            </div>
+        </div>
+
+        <!-- 3. PUT OPTION CANDLESTICKS CHART COLUMN -->
+        <div class="chart-column" id="col-pe">
+            <div class="option-header-strip">
+                <div class="option-title" id="pe-header-title">PE OPTION</div>
+                <div class="option-details" id="pe-header-details">Loading PE Option Details...</div>
+                <div class="option-buttons">
+                    <div class="lot-selector">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-pe', -1)">-</button>
+                        <input type="number" class="lot-input" id="multiplier-pe" value="1" min="1" max="999">
+                        <button class="lot-btn" onclick="adjustLots('multiplier-pe', 1)">+</button>
+                        <span class="lot-label">Lots</span>
+                    </div>
+                    <button class="btn-draft-buy" onclick="postOptionOrder('PE', 'BUY')">DRAFT BUY</button>
+                    <button class="btn-draft-sell" onclick="postOptionOrder('PE', 'SELL')">DRAFT SELL</button>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <div class="legend">
+                    <div class="title" id="legend-title-pe">Loading PE Option Chart...</div>
+                    <div class="values" id="legend-values-pe"></div>
+                </div>
+                <div class="chart-div" id="chart-pe"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logDebug(msg) {
+            try {
+                window.chrome.webview.postMessage({ action: 'log', message: msg });
+            } catch(e) {
+                console.log(msg);
+            }
+        }
+
+        // Multi-chart memory mapping
+        const charts = {
+            straddle: {
+                chart: null,
+                candlestickSeries: null,
+                vwapSeries: null,
+                ceLineSeries: null,
+                peLineSeries: null,
+                oiSeries: null,
+                vixSeries: null,
+                underlyingSeries: null,
+                volumeSeries: null,
+                highAvwapSeries: null,
+                lowAvwapSeries: null,
+                avwapPool: [],
+                legendTitleId: 'legend-title-straddle',
+                legendValuesId: 'legend-values-straddle'
+            },
+            ce: {
+                chart: null,
+                candlestickSeries: null,
+                vwapSeries: null,
+                oiSeries: null,
+                underlyingSeries: null,
+                volumeSeries: null,
+                highAvwapSeries: null,
+                lowAvwapSeries: null,
+                avwapPool: [],
+                legendTitleId: 'legend-title-ce',
+                legendValuesId: 'legend-values-ce'
+            },
+            pe: {
+                chart: null,
+                candlestickSeries: null,
+                vwapSeries: null,
+                oiSeries: null,
+                vixSeries: null,
+                volumeSeries: null,
+                highAvwapSeries: null,
+                lowAvwapSeries: null,
+                avwapPool: [],
+                legendTitleId: 'legend-title-pe',
+                legendValuesId: 'legend-values-pe'
+            }
+        };
+
+        let currentTheme = 'dark';
+        let isSyncingCrosshair = false;
+
+        function postOptionOrder(optionType, side) {
+            if (window.chrome && window.chrome.webview) {
+                let mult = 1;
+                const idMap = { 'STRADDLE': 'straddle', 'CE': 'ce', 'PE': 'pe' };
+                const selectEl = document.getElementById('multiplier-' + idMap[optionType.toUpperCase()]);
+                if (selectEl) {
+                    mult = parseInt(selectEl.value) || 1;
+                }
+                window.chrome.webview.postMessage({
+                    action: 'draft_order',
+                    optionType: optionType,
+                    side: side,
+                    multiplier: mult
+                });
+            }
+        }
+
+        function adjustLots(id, delta) {
+            const input = document.getElementById(id);
+            if (input) {
+                let val = parseInt(input.value) || 1;
+                val += delta;
+                if (val < 1) val = 1;
+                if (val > 999) val = 999;
+                input.value = val;
+                input.dispatchEvent(new Event('change'));
+            }
+        }
+
+        function setupLotInputs() {
+            document.querySelectorAll('.lot-input').forEach(input => {
+                input.addEventListener('change', () => {
+                    let val = parseInt(input.value) || 1;
+                    if (val < 1) val = 1;
+                    if (val > 999) val = 999;
+                    input.value = val;
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        adjustLots(input.id, 1);
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        adjustLots(input.id, -1);
+                    }
+                });
+            });
+        }
+
+        function hexToRgba(hex, opacity) {
+            hex = hex.replace('#', '');
+            let r = parseInt(hex.substring(0, 2), 16);
+            let g = parseInt(hex.substring(2, 4), 16);
+            let b = parseInt(hex.substring(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+        }
+
+        function updateLegendForChart(key, time) {
+            const chartData = charts[key];
+            if (!chartData) return;
+            const legendValues = document.getElementById(chartData.legendValuesId);
+            if (!legendValues) return;
+
+            if (time && chartData.candleMap) {
+                const candle = chartData.candleMap.get(time);
+                if (candle) {
+                    const o = candle.open.toFixed(2);
+                    const h = candle.high.toFixed(2);
+                    const l = candle.low.toFixed(2);
+                    const c = candle.close.toFixed(2);
+                    
+                    let txt = `O: <span style="color:#00e676">${o}</span> H: <span style="color:#00e676">${h}</span> L: <span style="color:#ff5252">${l}</span> C: <span style="color:${candle.close >= candle.open ? '#00e676' : '#ff5252'}">${c}</span>`;
+                    
+                    if (chartData.vwapMap) {
+                        const vwapVal = chartData.vwapMap.get(time);
+                        if (vwapVal !== undefined && vwapVal !== null) {
+                            txt += ` | VWAP: <span style="color:#00b0ff">${vwapVal.toFixed(2)}</span>`;
+                        }
+                    }
+
+                    if (key === 'straddle') {
+                        if (chartData.ceLineMap) {
+                            const ceVal = chartData.ceLineMap.get(time);
+                            if (ceVal !== undefined && ceVal !== null) {
+                                txt += ` | CE: <span style="color:#00e676">${ceVal.toFixed(2)}</span>`;
+                            }
+                        }
+                        if (chartData.peLineMap) {
+                            const peVal = chartData.peLineMap.get(time);
+                            if (peVal !== undefined && peVal !== null) {
+                                txt += ` | PE: <span style="color:#ff5252">${peVal.toFixed(2)}</span>`;
+                            }
+                        }
+                    }
+
+                    if (chartData.oiMap) {
+                        const oiVal = chartData.oiMap.get(time);
+                        if (oiVal !== undefined && oiVal !== null) {
+                            txt += ` | OI: <span style="color:#00e5ff">${oiVal.toLocaleString()}</span>`;
+                        }
+                    }
+
+                    if (chartData.vixMap) {
+                        const vixVal = chartData.vixMap.get(time);
+                        if (vixVal !== undefined && vixVal !== null) {
+                            txt += ` | VIX: <span style="color:#e040fb">${vixVal.toFixed(2)}</span>`;
+                        }
+                    }
+
+                    if (chartData.underlyingMap) {
+                        const undVal = chartData.underlyingMap.get(time);
+                        if (undVal !== undefined && undVal !== null) {
+                            txt += ` | Und: <span style="color:#ffd600">${undVal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>`;
+                        }
+                    }
+
+                    if (candle.volume !== undefined && candle.volume !== null) {
+                        txt += ` | Vol: <span style="color:#26a69a">${candle.volume.toLocaleString()}</span>`;
+                    }
+
+                    legendValues.innerHTML = txt;
+                } else {
+                    legendValues.innerHTML = '';
+                }
+            } else {
+                legendValues.innerHTML = '';
+            }
+        }
+
+        function setTheme(themeName) {
+            currentTheme = themeName.toLowerCase();
+            const isDark = currentTheme === 'dark';
+            
+            // 1. Update HTML/Body background
+            document.body.style.backgroundColor = isDark ? '#121212' : '#ffffff';
+            
+            // 2. Update chart wrappers and border bottoms
+            const wrappers = document.querySelectorAll('.chart-wrapper');
+            wrappers.forEach(w => {
+                w.style.backgroundColor = isDark ? '#1a1a1c' : '#f5f6f8';
+                w.style.borderColor = isDark ? '#2d2d30' : '#d0d0d0';
+                w.style.borderBottomColor = isDark ? '#2d2d30' : '#e0e0e0';
+            });
+
+            // Update option header strips to use softer colors in light theme
+            const strips = document.querySelectorAll('.option-header-strip');
+            strips.forEach(s => {
+                s.style.backgroundColor = isDark ? '#1e1e1f' : '#e8eaf0';
+                s.style.borderColor     = isDark ? '#2d2d30' : '#d0d0d0';
+                s.style.color           = isDark ? '#ffffff' : '#222222';
+            });
+
+            const titles = document.querySelectorAll('.option-title');
+            titles.forEach(t => {
+                t.style.color = isDark ? '#cccccc' : '#555555';
+            });
+
+            const details = document.querySelectorAll('.option-details');
+            details.forEach(d => {
+                d.style.color = isDark ? '#ffffff' : '#222222';
+            });
+
+            const selectors = document.querySelectorAll('.lot-selector');
+            selectors.forEach(s => {
+                s.style.backgroundColor = isDark ? '#252526' : '#e0e0e0';
+                s.style.borderColor     = isDark ? '#3f3f46' : '#d0d0d0';
+            });
+
+            const inputs = document.querySelectorAll('.lot-input');
+            inputs.forEach(i => {
+                i.style.color = isDark ? '#ffffff' : '#000000';
+            });
+
+            const btns = document.querySelectorAll('.lot-btn');
+            btns.forEach(b => {
+                b.style.backgroundColor = isDark ? '#2f2f30' : '#d5d5d5';
+                b.style.color           = isDark ? '#ffffff' : '#000000';
+            });
+
+            const labels = document.querySelectorAll('.lot-label');
+            labels.forEach(l => {
+                l.style.color = isDark ? '#aaaaaa' : '#555555';
+            });
+            
+            // 3. Update legends
+            const legends = document.querySelectorAll('.legend');
+            legends.forEach(l => {
+                l.style.backgroundColor = isDark ? 'rgba(18, 18, 18, 0.75)' : 'rgba(255, 255, 255, 0.85)';
+                l.style.color = isDark ? '#d1d4dc' : '#333333';
+                l.style.borderColor = isDark ? '#2d2d30' : '#dcdcdc';
+                l.style.boxShadow = isDark ? '0 2px 8px rgba(0, 0, 0, 0.5)' : '0 2px 8px rgba(0, 0, 0, 0.1)';
+            });
+            
+            const legendTitles = document.querySelectorAll('.legend .title');
+            legendTitles.forEach(t => {
+                t.style.color = isDark ? '#ffffff' : '#111111';
+            });
+
+            // 4. Update lightweight-charts options dynamically
+            const themeOptions = {
+                layout: {
+                    background: { 
+                        type: 'solid', 
+                        color: isDark ? '#121212' : '#ffffff' 
+                    },
+                    textColor: isDark ? '#d1d4dc' : '#333333',
+                },
+                grid: {
+                    vertLines: { color: isDark ? '#1f1f1f' : '#e8e8e8' },
+                    horzLines: { color: isDark ? '#1f1f1f' : '#e8e8e8' },
+                },
+                rightPriceScale: {
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    textColor: isDark ? '#8e9297' : '#505050',
+                },
+                leftPriceScale: {
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    textColor: isDark ? '#8e9297' : '#505050',
+                },
+                timeScale: {
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    textColor: isDark ? '#8e9297' : '#505050',
+                },
+                crosshair: {
+                    vertLine: {
+                        color: isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.3)',
+                        labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    },
+                    horzLine: {
+                        color: isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.3)',
+                        labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    }
+                }
+            };
+            
+            for (const key in charts) {
+                const chartData = charts[key];
+                if (chartData.chart) {
+                    chartData.chart.applyOptions(themeOptions);
+                }
+            }
+        }
+
+        // Initialize a single TradingView Lightweight Chart instance
+        function initChart(key) {
+            const chartData = charts[key];
+            const chartElement = document.getElementById(`chart-${key}`);
+            const wrapper = chartElement.parentElement;
+            
+            const width = wrapper.clientWidth || window.innerWidth;
+            const height = wrapper.clientHeight || 350;
+
+            const isDark = currentTheme === 'dark';
+            chartData.chart = LightweightCharts.createChart(chartElement, {
+                width: width,
+                height: height,
+                layout: {
+                    background: { 
+                        type: 'solid', 
+                        color: isDark ? '#121212' : '#ffffff' 
+                    },
+                    textColor: isDark ? '#d1d4dc' : '#333333',
+                    fontSize: 11,
+                    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                },
+                grid: {
+                    vertLines: { color: isDark ? '#1f1f1f' : '#e8e8e8', style: 1 },
+                    horzLines: { color: isDark ? '#1f1f1f' : '#e8e8e8', style: 1 },
+                },
+                rightPriceScale: {
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    textColor: isDark ? '#8e9297' : '#505050',
+                    alignLabels: true,
+                },
+                leftPriceScale: {
+                    visible: false, // Hidden by default, toggled via checkbox
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    textColor: isDark ? '#8e9297' : '#505050',
+                },
+                timeScale: {
+                    borderColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    timeVisible: true,
+                    secondsVisible: false,
+                    textColor: isDark ? '#8e9297' : '#505050',
+                    rightOffset: 5,
+                    barSpacing: 6,
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                    vertLine: {
+                        color: isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.3)',
+                        width: 1,
+                        style: 3,
+                        labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    },
+                    horzLine: {
+                        color: isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.3)',
+                        width: 1,
+                        style: 3,
+                        labelBackgroundColor: isDark ? '#2d2d30' : '#e0e0e0',
+                    }
+                },
+                localization: {
+                    timeFormatter: function(timestamp) {
+                        const date = new Date(timestamp * 1000);
+                        const day = String(date.getUTCDate()).padStart(2, '0');
+                        const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+                        const hours = String(date.getUTCHours()).padStart(2, '0');
+                        const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+                        return `${day}-${month} ${hours}:${minutes}`;
+                    }
+                }
+            });
+
+            // 1. Create pool of 30 line series for AVWAPs first, so they render behind the candlesticks
+            chartData.avwapPool = [];
+            for (let i = 0; i < 30; i++) {
+                const s = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                    priceLineVisible: false,
+                    lastValueVisible: false,
+                    crosshairMarkerVisible: false,
+                });
+                chartData.avwapPool.push(s);
+            }
+
+            // 2. Add VWAP overlay series
+            chartData.vwapSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                color: '#00b0ff',
+                lineWidth: 2,
+                priceLineVisible: false,
+                lastValueVisible: false,
+                crosshairMarkerVisible: false,
+            });
+
+            if (key === 'straddle') {
+                chartData.ceLineSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                    color: 'rgba(0, 230, 118, 0.65)',
+                    lineWidth: 1.5,
+                    priceLineVisible: false,
+                    lastValueVisible: false,
+                    crosshairMarkerVisible: false,
+                });
+                chartData.peLineSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                    color: 'rgba(255, 82, 82, 0.65)',
+                    lineWidth: 1.5,
+                    priceLineVisible: false,
+                    lastValueVisible: false,
+                    crosshairMarkerVisible: false,
+                });
+            }
+
+            // Add OI Line series on left secondary price scale
+            chartData.oiSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                color: '#00e5ff',
+                lineWidth: 1.5,
+                priceFormat: {
+                    type: 'volume',
+                },
+                priceScaleId: 'left',
+                priceLineVisible: false,
+                lastValueVisible: false,
+                crosshairMarkerVisible: false,
+            });
+
+            // Add VIX overlay series on left secondary price scale (for straddle and pe)
+            if (key === 'straddle' || key === 'pe') {
+                chartData.vixSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                    color: '#e040fb',
+                    lineWidth: 1.5,
+                    priceScaleId: 'left',
+                    priceLineVisible: false,
+                    lastValueVisible: false,
+                    crosshairMarkerVisible: false,
+                });
+            }
+
+            // Add Underlying overlay series on left secondary price scale (for straddle and ce)
+            if (key === 'straddle' || key === 'ce') {
+                chartData.underlyingSeries = chartData.chart.addSeries(LightweightCharts.LineSeries, {
+                    color: '#ffd600',
+                    lineWidth: 1.5,
+                    priceScaleId: 'left',
+                    priceLineVisible: false,
+                    lastValueVisible: false,
+                    crosshairMarkerVisible: false,
+                });
+            }
+
+            // Initialize Volume Series for all charts
+            chartData.volumeSeries = chartData.chart.addSeries(LightweightCharts.HistogramSeries, {
+                color: 'rgba(38, 166, 154, 0.45)', // Premium teal
+                priceFormat: {
+                    type: 'volume',
+                },
+                priceScaleId: 'volume_scale',
+            });
+
+            chartData.chart.priceScale('volume_scale').applyOptions({
+                scaleMargins: {
+                    top: 0.8, // volume will take bottom 20% of main chart
+                    bottom: 0,
+                },
+                visible: false, // hide the price scale values
+            });
+
+            // 3. Add standard Candlestick series last, so it renders in front of all line overlays
+            chartData.candlestickSeries = chartData.chart.addSeries(LightweightCharts.CandlestickSeries, {
+                upColor: '#00e676',
+                downColor: '#ff5252',
+                borderVisible: false,
+                wickUpColor: '#00e676',
+                wickDownColor: '#ff5252',
+                wickVisible: key !== 'straddle',
+            });
+
+            chartData.dynamicSeries = [];
+
+            // Handle hover/crosshair updates for interactive premium legend values and sync crosshair
+            chartData.chart.subscribeCrosshairMove(param => {
+                if (isSyncingCrosshair) return;
+                
+                const time = param.time;
+                if (time) {
+                    isSyncingCrosshair = true;
+                    try {
+                        // 1. Update this chart's legend
+                        updateLegendForChart(key, time);
+
+                        // 2. Sync crosshair and legends to other charts
+                        for (const otherKey in charts) {
+                            if (otherKey === key) continue;
+                            const otherChartData = charts[otherKey];
+                            if (otherChartData && otherChartData.chart && otherChartData.candleMap && otherChartData.candlestickSeries) {
+                                const candle = otherChartData.candleMap.get(time);
+                                if (candle) {
+                                    otherChartData.chart.setCrosshairPosition(candle.close, time, otherChartData.candlestickSeries);
+                                    updateLegendForChart(otherKey, time);
+                                } else {
+                                    otherChartData.chart.clearCrosshairPosition();
+                                    updateLegendForChart(otherKey, null);
+                                }
+                            }
+                        }
+                    } finally {
+                        isSyncingCrosshair = false;
+                    }
+                } else {
+                    isSyncingCrosshair = true;
+                    try {
+                        // Clear legends and crosshairs everywhere
+                        for (const otherKey in charts) {
+                            const otherChartData = charts[otherKey];
+                            if (otherChartData && otherChartData.chart) {
+                                otherChartData.chart.clearCrosshairPosition();
+                                updateLegendForChart(otherKey, null);
+                            }
+                        }
+                    } finally {
+                        isSyncingCrosshair = false;
+                    }
+                }
+            });
+        }
+
+        // Handle window resizing smoothly for all charts
+        window.addEventListener('resize', () => {
+            for (const key in charts) {
+                const chartData = charts[key];
+                if (chartData.chart) {
+                    const element = document.getElementById(`chart-${key}`);
+                    const wrapper = element.parentElement;
+                    chartData.chart.resize(wrapper.clientWidth, wrapper.clientHeight);
+                }
+            }
+        });
+
+        // Exposed global API to C# core for updating the chart dynamically
+        function updateChart(key, payload) {
+            const chartData = charts[key];
+            if (!chartData) return;
+            if (!chartData.chart) initChart(key);
+
+            const resolutionChanged = !chartData.lastResolution || chartData.lastResolution !== payload.resolution;
+            const symbolChanged = !chartData.lastTitle || chartData.lastTitle !== (payload.title || '') || resolutionChanged;
+
+            chartData.lastResolution = payload.resolution;
+
+            // Cache data in chart state for request-only margin updates later
+            chartData.lastTitle = payload.title || '';
+            chartData.lastLtp = payload.optionLtp !== undefined ? payload.optionLtp : 0;
+            chartData.lastLot = payload.lotSize !== undefined ? payload.lotSize : 25;
+
+            // Update HTML execution headers
+            if (key === 'ce' || key === 'pe') {
+                const headerTitle = document.getElementById(`${key}-header-title`);
+                const headerDetails = document.getElementById(`${key}-header-details`);
+                if (headerTitle && headerDetails) {
+                    headerTitle.textContent = key === 'ce' ? 'CE OPTION' : 'PE OPTION';
+                    
+                    const ltp = chartData.lastLtp;
+                    const lot = chartData.lastLot;
+                    const buyMargin = payload.optionBuyMargin !== undefined ? payload.optionBuyMargin : (ltp * lot);
+                    const sellMargin = payload.optionSellMargin !== undefined ? payload.optionSellMargin : (ltp * lot * 12);
+                    const isLiveStr = payload.isMarginLive ? ' (Live)' : ' (Est)';
+                    
+                    const titleText = chartData.lastTitle;
+                    headerDetails.innerHTML = `${titleText} | LTP: <span style="color:#00e676">${ltp.toFixed(2)}</span> | Lot: ${lot} | Buy Margin: Rs <span style="color:#00e676">${Math.round(buyMargin).toLocaleString()}</span>${isLiveStr} | Sell Margin: Rs <span style="color:#ff5252">${Math.round(sellMargin).toLocaleString()}</span>${isLiveStr}`;
+                }
+            }
+
+            // Update straddle header strip (scrolls with chart inside HTML)
+            if (key === 'straddle') {
+                const straddleTitle = document.getElementById('straddle-header-title');
+                const straddleDetails = document.getElementById('straddle-header-details');
+                if (straddleTitle && straddleDetails) {
+                    straddleTitle.textContent = 'STRADDLE';
+                    const ltp = chartData.lastLtp;
+                    const lot = chartData.lastLot;
+                    const buyMargin = payload.optionBuyMargin !== undefined ? payload.optionBuyMargin : (ltp * lot * 2);
+                    const sellMargin = payload.optionSellMargin !== undefined ? payload.optionSellMargin : (ltp * lot * 24);
+                    const isLiveStr = payload.isMarginLive ? ' (Live)' : ' (Est)';
+                    const titleText = chartData.lastTitle;
+                    straddleDetails.innerHTML = `${titleText} | LTP: <span style="color:#00e676">${ltp.toFixed(2)}</span> | Lot: ${lot} | Buy Margin: Rs <span style="color:#00e676">${Math.round(buyMargin).toLocaleString()}</span>${isLiveStr} | Sell Margin: Rs <span style="color:#ff5252">${Math.round(sellMargin).toLocaleString()}</span>${isLiveStr}`;
+                }
+            }
+
+            // Extract and apply series opacities dynamically from C# settings payload
+            const vwapOpacity = payload.vwapOpacity !== undefined ? payload.vwapOpacity : 0.65;
+            const vixOpacity = payload.vixOpacity !== undefined ? payload.vixOpacity : 0.65;
+            const underlyingOpacity = payload.underlyingOpacity !== undefined ? payload.underlyingOpacity : 0.65;
+            const cePeOpacity = payload.cePeOpacity !== undefined ? payload.cePeOpacity : 0.65;
+            const oiOpacity = payload.oiOpacity !== undefined ? payload.oiOpacity : 0.65;
+
+            // Apply wick visibility dynamically based on setting
+            if (chartData.candlestickSeries) {
+                chartData.candlestickSeries.applyOptions({
+                    wickVisible: key !== 'straddle' || !!payload.straddleWickEnabled
+                });
+            }
+
+            // Apply VWAP series opacity
+            chartData.vwapSeries.applyOptions({
+                color: hexToRgba('#00b0ff', vwapOpacity)
+            });
+
+            // Apply CE PE overlays series opacities on straddle chart
+            if (key === 'straddle') {
+                chartData.ceLineSeries.applyOptions({
+                    color: hexToRgba('#00e676', cePeOpacity)
+                });
+                chartData.peLineSeries.applyOptions({
+                    color: hexToRgba('#ff5252', cePeOpacity)
+                });
+            }
+
+            // Apply OI series opacity
+            chartData.oiSeries.applyOptions({
+                color: hexToRgba('#00e5ff', oiOpacity)
+            });
+
+            // Apply VIX series opacity
+            if (chartData.vixSeries) {
+                chartData.vixSeries.applyOptions({
+                    color: hexToRgba('#e040fb', vixOpacity)
+                });
+            }
+
+            // Apply Underlying series opacity
+            if (chartData.underlyingSeries) {
+                chartData.underlyingSeries.applyOptions({
+                    color: hexToRgba('#ffd600', underlyingOpacity)
+                });
+            }
+
+            // Set Title
+            document.getElementById(chartData.legendTitleId).textContent = payload.title || 'Chart';
+            document.getElementById(chartData.legendValuesId).innerHTML = '';
+
+            // 1. Populate Candles
+            chartData.candleMap = new Map();
+            if (payload.candles && payload.candles.length > 0) {
+                chartData.candlestickSeries.setData(payload.candles);
+                payload.candles.forEach(c => {
+                    chartData.candleMap.set(c.time, c);
+                });
+            } else {
+                chartData.candlestickSeries.setData([]);
+            }
+
+            // 2. Populate Daily VWAP
+            chartData.vwapMap = new Map();
+            if (payload.showVwap && payload.vwap && payload.vwap.length > 0) {
+                chartData.vwapSeries.setData(payload.vwap);
+                payload.vwap.forEach(v => {
+                    chartData.vwapMap.set(v.time, v.value);
+                });
+            } else {
+                chartData.vwapSeries.setData([]);
+            }
+
+            // Populate CE PE Lines
+            if (key === 'straddle') {
+                chartData.ceLineMap = new Map();
+                if (payload.showCePeLines && payload.ceLines && payload.ceLines.length > 0) {
+                    chartData.ceLineSeries.setData(payload.ceLines);
+                    payload.ceLines.forEach(v => {
+                        chartData.ceLineMap.set(v.time, v.value);
+                    });
+                } else {
+                    chartData.ceLineSeries.setData([]);
+                }
+                chartData.peLineMap = new Map();
+                if (payload.showCePeLines && payload.peLines && payload.peLines.length > 0) {
+                    chartData.peLineSeries.setData(payload.peLines);
+                    payload.peLines.forEach(v => {
+                        chartData.peLineMap.set(v.time, v.value);
+                    });
+                } else {
+                    chartData.peLineSeries.setData([]);
+                }
+            }
+
+            // 6. Populate OI Series on left axis
+            chartData.oiMap = new Map();
+            if (payload.showOi && payload.oi && payload.oi.length > 0) {
+                chartData.oiSeries.setData(payload.oi);
+                payload.oi.forEach(v => {
+                    chartData.oiMap.set(v.time, v.value);
+                });
+            } else {
+                chartData.oiSeries.setData([]);
+            }
+
+            // Populate VIX Series on left axis
+            chartData.vixMap = new Map();
+            if (chartData.vixSeries) {
+                if (payload.showVix && payload.vix && payload.vix.length > 0) {
+                    chartData.vixSeries.setData(payload.vix);
+                    payload.vix.forEach(v => {
+                        chartData.vixMap.set(v.time, v.value);
+                    });
+                } else {
+                    chartData.vixSeries.setData([]);
+                }
+            }
+
+            // Populate Underlying Series on left axis
+            chartData.underlyingMap = new Map();
+            if (chartData.underlyingSeries) {
+                if (payload.showUnderlying && payload.underlying && payload.underlying.length > 0) {
+                    chartData.underlyingSeries.setData(payload.underlying);
+                    payload.underlying.forEach(v => {
+                        chartData.underlyingMap.set(v.time, v.value);
+                    });
+                } else {
+                    chartData.underlyingSeries.setData([]);
+                }
+            }
+
+            // Toggle left axis secondary scale visibility dynamically
+            const leftScaleVisible = (payload.showOi && payload.oi && payload.oi.length > 0) ||
+                                     (payload.showVix && payload.vix && payload.vix.length > 0) ||
+                                     (payload.showUnderlying && payload.underlying && payload.underlying.length > 0);
+            chartData.chart.priceScale('left').applyOptions({ visible: !!leftScaleVisible });
+
+            // 3. Hide all pool series first
+            if (chartData.avwapPool) {
+                chartData.avwapPool.forEach(s => {
+                    s.applyOptions({ visible: false });
+                    s.setData([]);
+                    s.anchorIndex = undefined;
+                });
+            }
+            chartData.dynamicSeries = [];
+
+            // Populate Volume Series
+            if (payload.candles && payload.candles.length > 0) {
+                const volumeData = payload.candles.map(c => {
+                    const isUp = c.close >= c.open;
+                    return {
+                        time: c.time,
+                        value: c.volume || 0,
+                        color: isUp ? 'rgba(0, 230, 118, 0.4)' : 'rgba(255, 82, 82, 0.4)'
+                    };
+                });
+                chartData.volumeSeries.setData(volumeData);
+            } else if (chartData.volumeSeries) {
+                chartData.volumeSeries.setData([]);
+            }
+
+            // 4. Populate Dynamic Multi-AVWAP Support/Resistance Lines from pool
+            if (payload.showAnchored && payload.avwapLines && payload.avwapLines.length > 0 && chartData.avwapPool) {
+                const avwapOpacity = payload.avwapOpacity !== undefined ? payload.avwapOpacity : 0.55;
+                payload.avwapLines.forEach((line, idx) => {
+                    if (idx >= chartData.avwapPool.length) return; // limit to pool size
+                    
+                    let color;
+                    let lineWidth;
+                    const isDark = (currentTheme === 'dark');
+                    
+                    if (line.isUnderlying) {
+                        color = isDark ? 'rgba(255, 255, 255, 0.60)' : 'rgba(0, 0, 0, 0.60)';
+                        lineWidth = 3.0;
+                    } else {
+                        color = line.anchorType === "HIGH" 
+                            ? hexToRgba('#ff5252', avwapOpacity)
+                            : hexToRgba('#00e676', avwapOpacity);
+                        lineWidth = line.isBroken ? 1.0 : 1.5;
+                    }
+
+                    const lineStyle = line.isBroken 
+                        ? LightweightCharts.LineStyle.Dashed 
+                        : LightweightCharts.LineStyle.Solid;
+
+                    const series = chartData.avwapPool[idx];
+                    series.applyOptions({
+                        color: color,
+                        lineWidth: lineWidth,
+                        lineStyle: lineStyle,
+                        visible: true,
+                        priceLineVisible: false,
+                        lastValueVisible: false,
+                    });
+
+                    series.setData(line.points);
+                    series.anchorIndex = line.anchorIndex; // Tag with anchorIndex for dynamic live updates
+                    chartData.dynamicSeries.push(series);
+                });
+            }
+
+            // Auto-scale window viewport only on symbol or resolution change
+            if (symbolChanged) {
+                if (payload.candles && payload.candles.length > 0) {
+                    // Collect all unique timestamps from all series populated for this chart to find the correct logical index mapping
+                    const tsSet = new Set();
+                    if (payload.candles) payload.candles.forEach(c => tsSet.add(c.time));
+                    if (payload.vwap) payload.vwap.forEach(v => tsSet.add(v.time));
+                    if (payload.oi) payload.oi.forEach(o => tsSet.add(o.time));
+                    if (payload.vix) payload.vix.forEach(vx => tsSet.add(vx.time));
+                    if (payload.underlying) payload.underlying.forEach(u => tsSet.add(u.time));
+                    if (payload.ceLines) payload.ceLines.forEach(l => tsSet.add(l.time));
+                    if (payload.peLines) payload.peLines.forEach(l => tsSet.add(l.time));
+                    if (payload.avwapLines) {
+                        payload.avwapLines.forEach(line => {
+                            if (line.points) line.points.forEach(p => tsSet.add(p.time));
+                        });
+                    }
+
+                    const allTimestamps = Array.from(tsSet).sort((a, b) => a - b);
+                    const totalCount = payload.candles.length;
+                    const visibleCount = Math.ceil(totalCount * 0.5); // 50% zoomed
+                    
+                    const targetFromTime = payload.candles[Math.max(0, totalCount - visibleCount)].time;
+                    const targetToTime = payload.candles[totalCount - 1].time;
+
+                    const fromIndex = allTimestamps.indexOf(targetFromTime);
+                    const toIndex = allTimestamps.indexOf(targetToTime);
+
+                    setTimeout(() => {
+                        try {
+                            chartData.chart.timeScale().setVisibleLogicalRange({
+                                from: fromIndex >= 0 ? fromIndex : 0,
+                                to: toIndex >= 0 ? toIndex : allTimestamps.length - 1
+                            });
+                        } catch (e) {}
+                    }, 50);
+                } else {
+                    chartData.chart.timeScale().fitContent();
+                }
+            }
+
+            // 7. Handle Expiry Lines as Markers
+            if (chartData.candlestickSeries) {
+                let markers = [];
+                if (payload.expiryLines && payload.expiryLines.length > 0 && payload.candles && payload.candles.length > 0) {
+                    logDebug("chart.html updateChart (" + key + "): expiryLines count=" + payload.expiryLines.length + ", candles count=" + payload.candles.length);
+                    const expirySet = new Set(payload.expiryLines);
+                    const processedDays = new Set();
+                    for (let i = 0; i < payload.candles.length; i++) {
+                        const candle = payload.candles[i];
+                        const dayStart = Math.floor(candle.time / 86400) * 86400;
+                        if (expirySet.has(dayStart) && !processedDays.has(dayStart)) {
+                            processedDays.add(dayStart);
+                            markers.push({
+                                time: candle.time,
+                                position: 'aboveBar',
+                                color: '#FF9800',
+                                shape: 'arrowDown',
+                                text: 'EXP',
+                                size: 2
+                            });
+                            logDebug("chart.html updateChart (" + key + "): added EXP marker at " + candle.time + " (dayStart: " + dayStart + ")");
+                        }
+                    }
+                } else {
+                    if (!payload.expiryLines) {
+                        logDebug("chart.html updateChart (" + key + "): payload.expiryLines is missing/undefined");
+                    } else if (payload.expiryLines.length === 0) {
+                        logDebug("chart.html updateChart (" + key + "): payload.expiryLines is empty");
+                    }
+                }
+                chartData.candlestickSeries.setMarkers(markers);
+            }
+        }
+
+        // Exposed global API to C# core for updating single tick values in real-time
+        function updateLiveTick(key, payload) {
+            const chartData = charts[key];
+            if (!chartData || !chartData.chart) return;
+            
+            // Sync visibility states
+            if (payload.showOi !== undefined) chartData.showOi = payload.showOi;
+            if (payload.showVix !== undefined) chartData.showVix = payload.showVix;
+            if (payload.showUnderlying !== undefined) chartData.showUnderlying = payload.showUnderlying;
+            if (payload.showCePeLines !== undefined) chartData.showCePeLines = payload.showCePeLines;
+
+            if (payload.candle) {
+                chartData.candlestickSeries.update(payload.candle);
+                if (!chartData.candleMap) chartData.candleMap = new Map();
+                chartData.candleMap.set(payload.candle.time, payload.candle);
+            }
+            if (payload.vwap) {
+                chartData.vwapSeries.update(payload.vwap);
+                if (!chartData.vwapMap) chartData.vwapMap = new Map();
+                chartData.vwapMap.set(payload.vwap.time, payload.vwap.value);
+            }
+            
+            // Update live ticks on dynamic active AVWAP series
+            if (payload.dynamicTicks && chartData.dynamicSeries && chartData.dynamicSeries.length > 0) {
+                payload.dynamicTicks.forEach(tick => {
+                    const series = chartData.dynamicSeries.find(s => s.anchorIndex === tick.anchorIndex);
+                    if (series) {
+                        try {
+                            series.update({ time: tick.time, value: tick.value });
+                        } catch (e) {}
+                    }
+                });
+            }
+
+            // Update live ticks for CE PE Lines on straddle chart
+            if (key === 'straddle') {
+                if (chartData.showCePeLines) {
+                    if (payload.ceTick) {
+                        chartData.ceLineSeries.update(payload.ceTick);
+                        if (!chartData.ceLineMap) chartData.ceLineMap = new Map();
+                        chartData.ceLineMap.set(payload.ceTick.time, payload.ceTick.value);
+                    }
+                    if (payload.peTick) {
+                        chartData.peLineSeries.update(payload.peTick);
+                        if (!chartData.peLineMap) chartData.peLineMap = new Map();
+                        chartData.peLineMap.set(payload.peTick.time, payload.peTick.value);
+                    }
+                } else {
+                    chartData.ceLineSeries.setData([]);
+                    chartData.peLineSeries.setData([]);
+                }
+            }
+
+            // Update live ticks for OI Series on left axis
+            if (chartData.showOi) {
+                if (payload.oiTick) {
+                    chartData.oiSeries.update(payload.oiTick);
+                    if (!chartData.oiMap) chartData.oiMap = new Map();
+                    chartData.oiMap.set(payload.oiTick.time, payload.oiTick.value);
+                }
+            } else {
+                chartData.oiSeries.setData([]);
+            }
+
+            // Update live ticks for VIX on left axis
+            if (chartData.vixSeries) {
+                if (chartData.showVix && payload.vixTick) {
+                    chartData.vixSeries.update(payload.vixTick);
+                    if (!chartData.vixMap) chartData.vixMap = new Map();
+                    chartData.vixMap.set(payload.vixTick.time, payload.vixTick.value);
+                } else {
+                    chartData.vixSeries.setData([]);
+                }
+            }
+
+            // Update live ticks for Underlying on left axis
+            if (chartData.underlyingSeries) {
+                if (chartData.showUnderlying && payload.underlyingTick) {
+                    chartData.underlyingSeries.update(payload.underlyingTick);
+                    if (!chartData.underlyingMap) chartData.underlyingMap = new Map();
+                    chartData.underlyingMap.set(payload.underlyingTick.time, payload.underlyingTick.value);
+                } else {
+                    chartData.underlyingSeries.setData([]);
+                }
+            }
+
+            // Toggle left axis secondary scale visibility dynamically
+            const liveLeftVisible = chartData.showOi || chartData.showVix || chartData.showUnderlying;
+            chartData.chart.priceScale('left').applyOptions({ visible: !!liveLeftVisible });
+
+            // Update live ticks for Volume Series
+            if (payload.candle && chartData.volumeSeries) {
+                const isUp = payload.candle.close >= payload.candle.open;
+                chartData.volumeSeries.update({
+                    time: payload.candle.time,
+                    value: payload.candle.volume || 0,
+                    color: isUp ? 'rgba(0, 230, 118, 0.4)' : 'rgba(255, 82, 82, 0.4)'
+                });
+            }
+        }
+
+        // Post broker margin fetch command message to C#
+        function fetchBrokerMargin() {
+            if (window.chrome && window.chrome.webview) {
+                window.chrome.webview.postMessage({ action: 'fetch_margins' });
+            }
+        }
+
+        // Exposed global API to update margin values dynamically on request
+        function updateMarginValues(key, payload) {
+            const chartData = charts[key];
+            if (!chartData) return;
+
+            const headerDetails = document.getElementById(`${key}-header-details`);
+            if (!headerDetails) return;
+
+            const titleText = chartData.lastTitle || '';
+            const ltp = chartData.lastLtp || 0;
+            const lot = chartData.lastLot || 25;
+            const buyMargin = payload.optionBuyMargin;
+            const sellMargin = payload.optionSellMargin;
+            const isLiveStr = payload.isMarginLive ? ' (Live)' : ' (Est)';
+
+            headerDetails.innerHTML = `${titleText} | LTP: <span style="color:#00e676">${ltp.toFixed(2)}</span> | Lot: ${lot} | Buy Margin: Rs <span style="color:#00e676">${Math.round(buyMargin).toLocaleString()}</span>${isLiveStr} | Sell Margin: Rs <span style="color:#ff5252">${Math.round(sellMargin).toLocaleString()}</span>${isLiveStr}`;
+        }
+
+        // Initialize all three charts immediately at startup
+        initChart('straddle');
+        initChart('ce');
+        initChart('pe');
+
+        // Apply initial theme
+        setTheme(currentTheme);
+
+        // Setup lot selector inputs listeners
+        setupLotInputs();
+
+        // Global font size setter — called from C# when user changes App Font Size in Settings
+        function setFontSize(px) {
+            const strips = document.querySelectorAll('.option-header-strip');
+            strips.forEach(s => {
+                s.style.fontSize = px + 'px';
+            });
+            const titles = document.querySelectorAll('.option-title');
+            titles.forEach(t => {
+                t.style.fontSize = (px + 1) + 'px'; // titles slightly larger
+            });
+            const details = document.querySelectorAll('.option-details');
+            details.forEach(d => {
+                d.style.fontSize = px + 'px';
+            });
+        }
+
+        // Global layout setter - toggles between side-by-side and vertical stack layouts
+        function setLayout(layoutMode) {
+            const container = document.querySelector('.dashboard-container');
+            if (layoutMode === 'side-by-side') {
+                container.classList.add('side-by-side');
+                document.body.style.overflow = 'hidden';
+            } else {
+                container.classList.remove('side-by-side');
+                document.body.style.overflow = 'auto';
+            }
+            // Trigger resize on all charts after class has been applied to adjust layout sizes
+            setTimeout(() => {
+                for (const key in charts) {
+                    const chartData = charts[key];
+                    if (chartData.chart) {
+                        const element = document.getElementById(`chart-${key}`);
+                        const wrapper = element.parentElement;
+                        chartData.chart.resize(wrapper.clientWidth, wrapper.clientHeight);
+                    }
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

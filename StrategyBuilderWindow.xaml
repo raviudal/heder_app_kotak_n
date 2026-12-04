@@ -1,0 +1,345 @@
+<Window x:Class="FyersDesktopApp.StrategyBuilderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Strategy Settings" 
+        Height="360" Width="880"
+        Background="{DynamicResource AppBg}" 
+        TextElement.Foreground="{DynamicResource TextFg}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        KeyDown="Window_KeyDown">
+    
+    <Window.Resources>
+        <SolidColorBrush x:Key="AppBg" Color="#121212"/>
+        <SolidColorBrush x:Key="TextFg" Color="#DDDDDD"/>
+        <SolidColorBrush x:Key="PanelBg" Color="#1E1E1F"/>
+        <SolidColorBrush x:Key="ControlBg" Color="#252526"/>
+        <SolidColorBrush x:Key="ControlFg" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Border" Color="#2D2D30"/>
+        <SolidColorBrush x:Key="TextLabelFg" Color="#CCCCCC"/>
+
+        <!-- Proper CheckBox Style -->
+        <Style TargetType="CheckBox">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1.3" ScaleY="1.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Spinner Button Style -->
+        <Style x:Key="SpinnerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3F3F46"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#555555"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource TextLabelFg}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource ControlBg}"/>
+            <Setter Property="Foreground" Value="#121212"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,2"/>
+        </Style>
+
+        <!-- ComboBoxItem Style to ensure text visibility and dark mode aesthetic in dropdown lists -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#1E1E1F"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#007ACC"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Plot Chart Accent Button Style -->
+        <Style x:Key="PlotButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1E88E5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1565C0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <!-- 4 rows for options legs -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="15"/>
+            <!-- 1 row for plot chart button -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50"/>   <!-- Col 0: Toggle Checkbox -->
+            <ColumnDefinition Width="220"/>  <!-- Col 1: Label -->
+            <ColumnDefinition Width="135"/>  <!-- Col 2: SideType CE/PE ComboBox -->
+            <ColumnDefinition Width="120"/>  <!-- Col 3: Qty Spinner -->
+            <ColumnDefinition Width="120"/>  <!-- Col 4: Diff Spinner -->
+            <ColumnDefinition Width="*"/>    <!-- Col 5: Expiry ComboBox -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ================== ROW 1: FIRST STRIKE ================== -->
+        <!-- No toggle checkbox in Col 0 -->
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="First Strike (ATM/Selected)" Foreground="#FFB74D" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,0,0"/>
+        
+        <ComboBox x:Name="CbSideType1" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Height="28" Width="120" HorizontalAlignment="Left" SelectedIndex="0">
+            <ComboBoxItem Content="BUY"/>
+            <ComboBoxItem Content="SELL"/>
+        </ComboBox>
+
+        <Border Grid.Row="1" Grid.Column="3" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TbQty1" Text="Qty: 1" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnQtyUp1_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnQtyDown1_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- No Diff spinner in Col 4 -->
+
+        <ComboBox x:Name="CbExpiry1" Grid.Row="1" Grid.Column="5" VerticalAlignment="Center" Height="28" Width="130" HorizontalAlignment="Left"/>
+
+
+        <!-- ================== ROW 2: SECOND STRIKE ================== -->
+        <CheckBox x:Name="ChkActive2" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="False"/>
+        
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="Second Strike" Foreground="White" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,0,0" IsEnabled="{Binding IsChecked, ElementName=ChkActive2}"/>
+        
+        <ComboBox x:Name="CbSideType2" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Height="28" Width="120" HorizontalAlignment="Left" SelectedIndex="0" IsEnabled="{Binding IsChecked, ElementName=ChkActive2}">
+            <ComboBoxItem Content="BUY"/>
+            <ComboBoxItem Content="SELL"/>
+        </ComboBox>
+
+        <Border Grid.Row="2" Grid.Column="3" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive2}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TbQty2" Text="Qty: 1" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnQtyUp2_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnQtyDown2_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Grid.Column="4" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive2}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TbDiff2" Text="50.00" Foreground="White" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12" Width="70"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnDiffUp2_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnDiffDown2_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <ComboBox x:Name="CbExpiry2" Grid.Row="2" Grid.Column="5" VerticalAlignment="Center" Height="28" Width="130" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive2}"/>
+
+
+        <!-- ================== ROW 3: THIRD STRIKE ================== -->
+        <CheckBox x:Name="ChkActive3" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="False"/>
+        
+        <TextBlock Grid.Row="3" Grid.Column="1" Text="Third Strike" Foreground="White" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,0,0" IsEnabled="{Binding IsChecked, ElementName=ChkActive3}"/>
+        
+        <ComboBox x:Name="CbSideType3" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Height="28" Width="120" HorizontalAlignment="Left" SelectedIndex="0" IsEnabled="{Binding IsChecked, ElementName=ChkActive3}">
+            <ComboBoxItem Content="BUY"/>
+            <ComboBoxItem Content="SELL"/>
+        </ComboBox>
+
+        <Border Grid.Row="3" Grid.Column="3" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive3}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TbQty3" Text="Qty: 1" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnQtyUp3_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnQtyDown3_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Grid.Column="4" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive3}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TbDiff3" Text="100.00" Foreground="White" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12" Width="70"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnDiffUp3_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnDiffDown3_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <ComboBox x:Name="CbExpiry3" Grid.Row="3" Grid.Column="5" VerticalAlignment="Center" Height="28" Width="130" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive3}"/>
+
+
+        <!-- ================== ROW 4: FOURTH STRIKE ================== -->
+        <CheckBox x:Name="ChkActive4" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="False"/>
+        
+        <TextBlock Grid.Row="4" Grid.Column="1" Text="Fourth Strike" Foreground="White" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,0,0" IsEnabled="{Binding IsChecked, ElementName=ChkActive4}"/>
+        
+        <ComboBox x:Name="CbSideType4" Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" Height="28" Width="120" HorizontalAlignment="Left" SelectedIndex="0" IsEnabled="{Binding IsChecked, ElementName=ChkActive4}">
+            <ComboBoxItem Content="BUY"/>
+            <ComboBoxItem Content="SELL"/>
+        </ComboBox>
+
+        <Border Grid.Row="4" Grid.Column="3" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive4}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TbQty4" Text="Qty: 1" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnQtyUp4_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnQtyDown4_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="4" Grid.Column="4" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Height="28" Width="105" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive4}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TbDiff4" Text="150.00" Foreground="White" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0" FontSize="12" Width="70"/>
+                <Border Grid.Column="1" BorderBrush="#3F3F46" BorderThickness="1,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Click="BtnDiffUp4_Click" Style="{StaticResource SpinnerButtonStyle}">▲</Button>
+                        <Button Grid.Row="1" Click="BtnDiffDown4_Click" Style="{StaticResource SpinnerButtonStyle}">▼</Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <ComboBox x:Name="CbExpiry4" Grid.Row="4" Grid.Column="5" VerticalAlignment="Center" Height="28" Width="130" HorizontalAlignment="Left" IsEnabled="{Binding IsChecked, ElementName=ChkActive4}"/>
+
+
+        <!-- ================== PLOT CHART BUTTON ================== -->
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="6" Content="Plot Chart" Style="{StaticResource PlotButtonStyle}" Height="40" Margin="10,0,10,0" Click="BtnPlotChart_Click"/>
+    </Grid>
+</Window>
